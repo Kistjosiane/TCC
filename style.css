@@ -1,0 +1,621 @@
+/* ============================
+   VARIÁVEIS DE COR E FONTES
+=============================== */
+:root {
+    --bg-main: #ecc6b1;
+    --bg-header: #ec4503;
+    --color-white: #fff;
+    --color-dark: #222;
+    --color-hover: #ff6a1a;
+    --transition: 0.3s ease;
+    --font-main: Arial, sans-serif;
+}
+
+/* ============================
+   RESET GLOBAL
+=============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-main);
+    font-family: var(--font-main);
+}
+
+/* ============================
+   HEADER FIXO + MENU 
+=============================== */
+header {
+    background-color: var(--bg-header);
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0px 2px 8px #00000035;
+}
+
+header h1 {
+    color: var(--color-white);
+    font-size: 1.7rem;
+    font-weight: bold;
+}
+
+/* MENU DESKTOP */
+.navbar-links {
+    display: flex;
+    gap: 20px;
+}
+
+.navbar-links a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+.navbar-links a:hover {
+    color: var(--color-hover);
+}
+
+/* MENU HAMBÚRGUER (CELULAR) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 3px;
+    background: var(--color-white);
+}
+
+@media (max-width: 768px) {
+    .navbar-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background: var(--bg-header);
+        padding: 15px;
+        border-radius: 10px;
+        flex-direction: column;
+        gap: 15px;
+        width: 180px;
+        box-shadow: 0px 4px 12px #00000050;
+    }
+
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* ============================
+   AJUSTE GERAL DO SITE
+=============================== */
+main {
+    margin-top: 90px; /* espaço por causa do header fixo */
+}
+
+/* ============================
+   CARROSSEL
+=============================== */
+.carousel {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1350px; /* limite opcional */
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 80vh;
+    object-fit: cover;
+}
+
+/* BOTÕES DO CARROSSEL */
+.carousel-control-next-icon,
+.carousel-control-prev-icon {
+    filter: drop-shadow(0 0 5px #000);
+}
+
+/* ============================
+   CARDS DOS JOGOS
+=============================== */
+.card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px #00000030;
+    transition: transform var(--transition);
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+.card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* ============================
+   RODAPÉ
+=============================== */
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 40px;
+    background: var(--color-dark);
+    color: var(--color-white);
+    font-size: 1rem;
+}
+body {
+    padding-top: 90px; /* Ajuste fino: pode aumentar para 100 se quiser mais espaço */
+}
+#jogos {
+    margin-top: 120px;
+}
+/* Cards iguais e perfeitamente alinhados */
+.game-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+#sobre p {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.9;
+    text-align: justify;        /* deixa retinho */
+    text-align-last: center;    /* última linha centralizada (opcional) */
+    padding: 0 10px;
+}
+/* Faz a card ter tamanho padronizado */
+.game-card {
+    display: flex;
+    flex-direction: column;
+    height: 420px; /* você pode ajustar o valor */
+}
+
+/* Imagem igual para todas */
+.game-card img {
+    height: 180px;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Card-body ocupa sempre o mesmo espaço */
+.game-card .card-body {
+    flex: 1; /* ocupa todo o espaço disponível */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* distribui texto e botão */
+}
+
+/* Garantir que o botão fique sempre no fim */
+.game-card .btn {
+    margin-top: auto;
+}
+.gallery-img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgb(255, 255, 255);
+}
+.btn-orange {
+    background-color: #ff9800; /* laranja vibrante */
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-orange:hover {
+    background-color: #e68900; /* laranja mais escuro no hover */
+    transform: scale(1.05);
+}
+/* Botão voltar ao topo */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #ff9800; /* laranja */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 9999;
+}
+
+/* Hover e foco */
+.back-to-top:hover,
+.back-to-top:focus {
+  transform: translateY(-4px) scale(1.05);
+  outline: none;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+}
+
+/* Quando visível */
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ícone (pode usar texto ou um SVG) */
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+  fill: white;
+}
+
+.carrossel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin: 20px auto;
+    padding: 10px 0;
+}
+
+.carrossel-container {
+    display: flex;
+    gap: 12px;
+    transition: transform 0.3s ease;
+}
+
+.carrossel img {
+    width: 240px;            /* Largura fixa, tamanho pequeno */
+    height: 180px;           /* Altura pequena */
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+}
+
+.carrossel img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(255,255,255,0.7);
+}
+
+/* Setas */
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ff9800;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 10;
+    transition: 0.2s;
+}
+
+.seta:hover {
+    background: #e58800;
+}
+
+.seta.esquerda {
+    left: 0;
+}
+
+.seta.direita {
+    right: 0;
+}
+/* Texto topo */
+.intro-galeria {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin-bottom: 25px;
+}
+
+/* Botões de filtro */
+.galeria-botoes .btn-filtro {
+    background: #ececec;
+    border: none;
+    padding: 8px 16px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-filtro.active {
+    background: #ff9800;
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn-filtro:hover {
+    background: #ff9800cc;
+    color: #fff;
+}
+
+/* Galeria */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin-top: 15px;
+}
+
+/* Card */
+.foto-card {
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+}
+
+.foto-card p {
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+/* Imagens */
+.foto-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.foto-card img:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.4s ease;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+}
+
+/* Animação suave */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Galeria das aulas */
+/* CENTRALIZAÇÃO DOS TÍTULOS E TEXTOS */
+h1, h2, .intro-galeria {
+    text-align: center;
+}
+
+
+/* ===== CARROSSEL ===== */
+.carrossel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.carrossel-container {
+    display: flex;
+    transition: transform 0.4s ease;
+    width: 100%;
+}
+
+.carrossel-container img {
+    height: 350px; /* ou o tamanho que você quiser */
+    object-fit: cover;
+}
+
+
+/* Botões */
+.seta {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    background: #00000088;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    font-size: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.seta:hover {
+    background: #000;
+}
+
+.seta.esquerda {
+    left: 10px;
+}
+
+.seta.direita {
+    right: 10px;
+}
+
+/* LIGHTBOX */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    top: 50%;
+    font-size: 3rem;
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+    padding: 0 15px;
+}
+
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 2.5rem;
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+    padding: 5px 10px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.lightbox-close:hover {
+    color: #ff5555;
+    transform: scale(1.15);
+}
+
+.texto-centro {
+    text-align: center;
+}
+/* FOOTER */
+footer {
+    background: #030638;
+    color: #fff;
+    padding: 40px 20px;
+    margin-top: 50px;
+}
+
+/* Conteúdo do footer organizado em colunas */
+.footer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* ÍCONES DE CONTATO – Centralizados, lado a lado */
+.footer-contatos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.footer-contatos img {
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.footer-contatos img:hover {
+    transform: scale(1.15);
+    opacity: 0.8;
+}
+
+.footer-frase {
+    font-size: 25px;          
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    color: #ff9800;
+}
+.footer-sobre {
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.footer-sobre h3 {
+    color: #ff9800;
+    font-size: 20px;          /* título menor */
+    margin-bottom: 5px;
+}
+
+.footer-sobre p {
+    font-size: 0.85rem;       /* texto menor */
+    line-height: 1.3;
+}
+
+
+/* COPYRIGHT */
+.footer-copy {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* ===========================
+   RESPONSIVO
+=========================== */
+@media (max-width: 600px) {
+    .footer-sobre p {
+        font-size: 0.9rem;
+    }
+
+    .footer-contatos img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .footer-frase {
+        font-size: 1rem;
+    }
+}
